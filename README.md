@@ -54,11 +54,32 @@ an abandoned step.
 
 ## Install
 
+Build the package from a checkout with pnpm and Node.js. Install the archive
+in your DSH profile. The archive includes the compiled plugin and its Cordis
+patch.
+
 ```sh
-npm install dsh-plugin-otel-genai
+git clone https://github.com/alebgl77/dsh-plugin-otel-genai.git
+cd dsh-plugin-otel-genai
+pnpm install --frozen-lockfile
+archive=$(npm pack --silent)
+dsh plugin --profile web add "$PWD/$archive"
 ```
 
-Add the entry to your `cordis.yml` or to a `--patch` overlay:
+Set the full metrics URL in the environment that starts DSH, then restart
+the profile. The bundle stays disabled when the URL is unset or
+`DSH_TELEMETRY_DISABLED` is nonempty.
+
+```sh
+export OTEL_EXPORTER_OTLP_METRICS_ENDPOINT=http://localhost:4318/v1/metrics
+```
+
+### Manual Cordis configuration
+
+For custom headers or provider names, install the archive with
+`npm install /absolute/path/to/package.tgz` in your Cordis application and add
+the entry below to `cordis.yml`. Use only one installation method to avoid
+counting each step twice.
 
 ```yaml
 - name: dsh-plugin-otel-genai
