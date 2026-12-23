@@ -1,0 +1,7 @@
+- insert:
+    - id: otel-genai
+      name: dsh-plugin-otel-genai
+      disabled: !!js "!process.env.OTEL_EXPORTER_OTLP_METRICS_ENDPOINT || !!process.env.DSH_TELEMETRY_DISABLED"
+      config:
+        exporter:
+          url: !!js process.env.OTEL_EXPORTER_OTLP_METRICS_ENDPOINT
